@@ -6,7 +6,7 @@
   --muted: var(--color-label);
   --accent: var(--color-primary);
   --user: var(--color-primary);
-  --assistant: var(--color-primary-lightest, #eeedfe);
+  --assistant: var(--color-primary-lightest);
   --border: rgba(0, 0, 0, 0.08);
   --radius: 12px;
   --shadow: 0 20px 48px rgba(26, 29, 33, 0.12);

@@ -16,9 +16,9 @@ export function Navbar({ onToggleSidebar }: NavbarProps) {
           <span />
         </button>
         <img
-          src="/angular-architects-white.svg"
-          alt="angular-architects logo"
-          width="150"
+          src="/softarc-white.svg"
+          alt="Softarc logo"
+          width="169"
           height="46"
         />
       </div>

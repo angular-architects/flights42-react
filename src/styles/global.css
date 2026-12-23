@@ -12,7 +12,8 @@
   --color-error: rgb(241, 22, 83);
   --color-label: #999;
   --color-overlay: rgba(0, 0, 0, 0.5);
-  --color-primary: rgb(92, 68, 228);
+  --color-primary: #087ea4;
+  --color-primary-lightest: #e6f7ff;
   --color-secondary: rgb(246, 55, 227);
   --color-white: #fff;
   --font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -159,7 +160,7 @@ table tbody tr:last-child td,
 /* Classes */
 
 .sidebar .nav a.active {
-  background: rgba(92, 68, 228, 0.06);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
   color: var(--color-primary);
   font-weight: var(--font-weight-bold);
 }
@@ -219,7 +220,7 @@ input[type='button'] {
 .btn:hover,
 button:hover,
 input[type='button']:hover {
-  background: rgba(92, 68, 228, 0.06);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
 }
 
 .btn:disabled,
@@ -263,8 +264,8 @@ input[type='button']:disabled {
 }
 
 .card.selected {
-  background: var(--color-primary-lightest, #eeedfe);
-  border-color: var(--color-primary, #3c3489);
+  background: var(--color-primary-lightest);
+  border-color: var(--color-primary);
 }
 
 .card-body {
@@ -453,7 +454,7 @@ input[type='button']:disabled {
 }
 
 .sidebar .nav a:hover {
-  background: rgba(92, 68, 228, 0.06);
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
   color: var(--color-primary);
 }
 
