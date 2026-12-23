@@ -38,6 +38,14 @@ async function ask(question: string) {
 }
 
 describe('App with a mocked AI server', () => {
+  it('shows the name of the backend on the home page', async () => {
+    await openApp('/home');
+
+    await expect
+      .element(page.getByText('Connected to Test Backend'))
+      .toBeVisible();
+  });
+
   it('shows the answer of the agent', async () => {
     const inputs = mockAgent('ticketingAgent', [textMessage('Hello there')]);
     await openApp('/ticketing/booking/summary');
