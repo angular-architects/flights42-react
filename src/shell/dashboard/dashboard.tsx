@@ -1,28 +1,23 @@
+import type { Message } from '@ag-ui/client';
 import {
   CopilotChatConfigurationProvider,
   useRenderActivityMessage,
 } from '@copilotkit/react-core';
-import { useNavigate } from 'react-router';
 
 import { PromptForm } from '../../domains/shared/ui-assistant/prompt-form';
 import { ToolStatus } from '../../domains/shared/ui-assistant/tool-status';
-import { useAgentTools } from '../../domains/shared/util-copilotkit/agent-tool';
 import { resetAgent } from '../../domains/shared/util-copilotkit/create-agent';
 import { collectToolCalls } from '../../domains/shared/util-copilotkit/tool-calls';
-import { useAgentSnapshot } from '../../domains/shared/util-copilotkit/use-agent-snapshot';
 import { useSendMessage } from '../../domains/shared/util-copilotkit/use-send-message';
 import styles from './dashboard.module.css';
+import { useDashboardAgentStore } from './dashboard-agent-store';
 import { useDashboardPrefs } from './dashboard-prefs';
 import { examplePrompts } from './example-prompts';
 import { PreventCaching } from './prevent-caching';
-import { createSubmitFlightSearchTool } from './submit-flight-search.tool';
-
-const DASHBOARD_AGENT = 'dashboardAgent';
 
 export function Dashboard() {
-  const navigate = useNavigate();
-  useAgentTools(DASHBOARD_AGENT, [createSubmitFlightSearchTool(navigate)]);
-  const { agent, messages, isRunning } = useAgentSnapshot(DASHBOARD_AGENT);
+  const { agentId, threadId, agent, messages, isRunning } =
+    useDashboardAgentStore();
   const sendMessage = useSendMessage();
   const { preventCaching } = useDashboardPrefs();
   const hasOutput = messages.some((message) => message.role === 'activity');
@@ -51,17 +46,18 @@ export function Dashboard() {
         toolCalls={collectToolCalls(messages)}
         isRunning={isRunning}
       />
-      <CopilotChatConfigurationProvider
-        agentId={DASHBOARD_AGENT}
-        threadId={agent.threadId}>
-        <DashboardOutput />
+      <CopilotChatConfigurationProvider agentId={agentId} threadId={threadId}>
+        <DashboardOutput messages={messages} />
       </CopilotChatConfigurationProvider>
     </>
   );
 }
 
-function DashboardOutput() {
-  const { messages } = useAgentSnapshot(DASHBOARD_AGENT);
+interface DashboardOutputProps {
+  messages: Message[];
+}
+
+function DashboardOutput({ messages }: DashboardOutputProps) {
   const { renderActivityMessage } = useRenderActivityMessage();
 
   return (

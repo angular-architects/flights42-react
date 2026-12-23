@@ -9,10 +9,12 @@ export const reportingChartSchema = z.object({
 
 export type ReportingChart = z.infer<typeof reportingChartSchema>;
 
-export const renderChartTool = createTool({
-  name: 'renderChart',
-  description:
-    'Renders the supplied data as a bar chart in the user interface.',
-  parameters: reportingChartSchema,
-  handler: async () => ({ ok: true }),
-});
+export function createRenderChartTool() {
+  return createTool({
+    name: 'renderChart',
+    description:
+      'Renders the supplied data as a bar chart in the user interface.',
+    parameters: reportingChartSchema,
+    handler: async () => ({ ok: true }),
+  });
+}

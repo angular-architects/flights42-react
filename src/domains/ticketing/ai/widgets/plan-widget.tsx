@@ -1,4 +1,7 @@
-import { useCopilotKit } from '@copilotkit/react-core';
+import {
+  useCopilotChatConfiguration,
+  useCopilotKit,
+} from '@copilotkit/react-core';
 import { useState } from 'react';
 import { z } from 'zod';
 
@@ -6,10 +9,10 @@ import { useAssistantStore } from '../../../shared/ui-assistant/assistant-store'
 import { createWidget } from '../../../shared/util-copilotkit/agent-tool';
 import { resetAgent } from '../../../shared/util-copilotkit/create-agent';
 import { useSendMessage } from '../../../shared/util-copilotkit/use-send-message';
-import { PLANNING_AGENT, TICKETING_AGENT } from '../agent-ids';
 import { buildExecutionMessage } from '../plan/execution-message';
 import type { PlanStepAction } from '../plan/plan-model';
 import { usePlanStore } from '../plan/plan-store';
+import { TICKETING_AGENT } from '../ticketing-agent-store';
 import styles from './plan-widget.module.css';
 
 const labels: Record<PlanStepAction, string> = {
@@ -20,12 +23,13 @@ const labels: Record<PlanStepAction, string> = {
 
 function PlanWidget() {
   const { copilotkit } = useCopilotKit();
+  const chat = useCopilotChatConfiguration();
   const sendMessage = useSendMessage();
   const setMode = useAssistantStore((state) => state.setMode);
   const [{ title, steps }] = useState(() => usePlanStore.getState());
 
   function execute() {
-    const planningAgent = copilotkit.getAgent(PLANNING_AGENT);
+    const planningAgent = chat && copilotkit.getAgent(chat.agentId);
     const ticketingAgent = copilotkit.getAgent(TICKETING_AGENT);
     if (!planningAgent || !ticketingAgent) {
       return;

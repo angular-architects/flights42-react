@@ -2,10 +2,6 @@ import { createBrowserRouter, redirect } from 'react-router';
 
 import { useAssistantStore } from '../domains/shared/ui-assistant/assistant-store';
 import { requireLogin } from '../domains/shared/util-auth/auth';
-import {
-  PLANNING_AGENT,
-  TICKETING_AGENT,
-} from '../domains/ticketing/ai/agent-ids';
 import { BookingLayout } from '../domains/ticketing/feature-booking/booking-layout';
 import { FlightEdit } from '../domains/ticketing/feature-booking/flight-edit/flight-edit';
 import { FlightSearch } from '../domains/ticketing/feature-booking/flight-search/flight-search';
@@ -13,7 +9,6 @@ import { ReactiveFlightSearch } from '../domains/ticketing/feature-booking/fligh
 import { PassengerEdit } from '../domains/ticketing/feature-booking/passenger-edit/passenger-edit';
 import { PassengerSearch } from '../domains/ticketing/feature-booking/passenger-search/passenger-search';
 import { SummaryPage } from '../domains/ticketing/feature-booking/summary-page';
-import { TRAVEL_REFINEMENT_AGENT } from '../domains/ticketing/feature-travel-planner/travel-agents';
 import { About } from '../shell/about/about';
 import { Home } from '../shell/home';
 import { Root } from './root';
@@ -114,17 +109,11 @@ export const router = createBrowserRouter([
 ]);
 
 function showTicketingChat() {
-  useAssistantStore.getState().showChat({
-    agentId: TICKETING_AGENT,
-    planningAgentId: PLANNING_AGENT,
-  });
+  useAssistantStore.getState().showChat('ticketing');
   return null;
 }
 
 function showRefinementChat() {
-  useAssistantStore.getState().showChat({
-    agentId: TRAVEL_REFINEMENT_AGENT,
-    greeting: 'Do you want to refine your travel plan?',
-  });
+  useAssistantStore.getState().showChat('travelRefinement');
   return null;
 }

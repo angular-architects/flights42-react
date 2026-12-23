@@ -166,8 +166,10 @@ One library for all forms. The advanced flight edit form consists of
 ### AI integration
 
 The app talks to the AG-UI endpoints directly, without a CopilotKit runtime.
-`createAgents(config)` runs once after `config.json` is loaded and returns the
-`HttpAgent` instances for `selfManagedAgents`. Their identity must be stable.
+Each agent has one `*-agent-store.ts` file. Its hook, for example
+`useTicketingAgentStore()`, passes the whole configuration to
+`useInitAgentStore` and returns the store, like `initAgentStore` in Angular. The
+`HttpAgent` is created on the first call and then reused.
 
 | Agent                   | Tools and UI in the client                                          |
 | ----------------------- | ------------------------------------------------------------------- |
@@ -179,22 +181,26 @@ The app talks to the AG-UI endpoints directly, without a CopilotKit runtime.
 | `checkinAgent`          | `fillCheckinForm`, image upload                                     |
 | `dashboardAgent`        | `submitFlightSearch`, A2UI surface                                  |
 
-`<AgentTools />` is mounted once in the root layout and registers all tools
-that the chat needs with `useFrontendTools`, `useComponent` and
-`useRenderTool`. They must outlive a page change, because the chat does.
-Tools that fill the form of one page (check-in, dashboard, reporting) are
-registered by that page. Tool files contain a name, a description, a Zod schema
+`<Assistant>` wraps the root layout and calls the hooks of the chat agents
+(ticketing, planning, travel refinement). Their tools must outlive a page change,
+because the chat does. The other agents are initialized by their page. Each hook
+is called in one mounted component only; further readers use
+`useAgentStore(agentId)`. Tool files contain a name, a description, a Zod schema
 and a handler; schemas and descriptions are copied from the original.
+Each one exports a create function, for example `createFindFlightsTool(navigate)`.
+Hooks do not work inside a handler, so the store passes in what the tool needs.
 
 **Reading an agent (verified).** An agent is a mutable object with a constant
 reference. A compiled component therefore keeps showing old messages. One hook
 solves this, and no component calls `useAgent` directly:
 
 ```ts
-export function useAgentSnapshot(agentId: string) {
+export function useAgentStore(agentId: string): AgentStore {
   'use no memo';
   const { agent } = useAgent({ agentId });
   return {
+    agentId,
+    threadId: agent.threadId,
     agent,
     messages: [...agent.messages],
     state: agent.state,
@@ -210,7 +216,7 @@ export function useAgentSnapshot(agentId: string) {
 | `developerMessagesAsUser` | same                                                       |
 | `attachSentFilter`        | same; only for agents with server memory                   |
 | `hideA2uiActivities`      | same                                                       |
-| `StandardUIMiddleware`    | same, including the adapter with A2UI's own functions      |
+| `StandardUIMiddleware`    | same, only for the agents that send A2UI                   |
 | `omitCatalog`             | replaced by `generativeUI={{ ui, includeCatalog: false }}` |
 
 With `includeCatalog: false` the extra data per request drops from about 102 kB
@@ -220,7 +226,9 @@ to 6 kB (verified).
 selector, reset. CopilotKit's hooks render tool calls, activities (A2UI,
 MCP apps) and interrupts (`useInterrupt` with `renderInChat: false`).
 
-**A2UI (verified).** The custom catalog keeps its id, the `TicketWidget` and
+**A2UI (verified).** `CopilotChatConfigurationProvider` needs the `threadId` of
+the agent. Without it, the provider makes up its own id, and no surface is found.
+The custom catalog keeps its id, the `TicketWidget` and
 the `checkIn` function. It needs its own `Button`, because CopilotKit's button
 has no `action` event. If a surface contains an unknown prop, nothing of it is
 drawn. The chat then shows only "Part of this UI couldn't be shown"; the reason is in
@@ -333,7 +341,7 @@ Each phase ends with a running app.
 
 ### Phase 4: AI foundation
 
-- [x] `createAgents`, middlewares, `useAgentSnapshot`, `CopilotKitProvider`
+- [x] `useInitAgentStore`, middlewares, `useAgentStore`, `CopilotKitProvider`
 - [x] Chat with `ticketingAgent` against the real AI server (risk 2)
 - [x] Flight tools and `checkIn`, registered in the root layout
 - [x] Message, flight, hotel and destination widgets

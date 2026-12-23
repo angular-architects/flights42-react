@@ -1,4 +1,4 @@
-import type { HttpAgent } from '@ag-ui/client';
+import { HttpAgent } from '@ag-ui/client';
 import { CopilotKitProvider } from '@copilotkit/react-core';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider } from 'react-router';
@@ -10,15 +10,13 @@ import { router } from './router';
 
 const generativeUI = { ui: ticketingUI, includeCatalog: false };
 
-interface AppProps {
-  agents: Record<string, HttpAgent>;
-}
+const placeholderAgents = { default: new HttpAgent({ url: '' }) };
 
-export function App({ agents }: AppProps) {
+export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <CopilotKitProvider
-        selfManagedAgents={agents}
+        selfManagedAgents={placeholderAgents}
         generativeUI={generativeUI}
         mcpApps={mcpAppsConfig}
         enableInspector={false}>

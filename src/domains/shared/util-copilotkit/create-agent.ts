@@ -19,7 +19,7 @@ import {
 
 export interface AgentOptions {
   agentId: string;
-  ui: GenerativeUI;
+  ui?: GenerativeUI;
   hasServerMemory?: boolean;
   initialState?: unknown;
 }
@@ -47,7 +47,10 @@ export function createAgent({
     agent.use(sentFilter);
   }
 
-  agent.use(hideA2uiActivities, createA2uiMiddleware(ui));
+  if (ui) {
+    agent.use(hideA2uiActivities, createA2uiMiddleware(ui));
+  }
+
   return agent;
 }
 

@@ -64,7 +64,7 @@ function TravelPlanOverview({ plan }: TravelPlanOverviewProps) {
         </div>
         <div className={styles.hotelStack}>
           {hotels.map((hotel) => (
-            <HotelCard key={hotel.id} hotel={hotel} />
+            <HotelCard key={`${hotel.city}-${hotel.id}`} hotel={hotel} />
           ))}
         </div>
       </div>

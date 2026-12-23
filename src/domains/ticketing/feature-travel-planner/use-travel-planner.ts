@@ -1,20 +1,21 @@
 import { randomUUID } from '@ag-ui/client';
 
 import { resetAgent } from '../../shared/util-copilotkit/create-agent';
-import { useAgentSnapshot } from '../../shared/util-copilotkit/use-agent-snapshot';
+import { useAgentStore } from '../../shared/util-copilotkit/use-agent-store';
 import { useSendMessage } from '../../shared/util-copilotkit/use-send-message';
-import { TRAVEL_PLANNER_AGENT, TRAVEL_REFINEMENT_AGENT } from './travel-agents';
 import {
   extractTravelPlan,
   initialTravelPlan,
   type TravelPlan,
 } from './travel-plan';
+import { useTravelPlannerAgentStore } from './travel-planner-agent-store';
 import { buildPlannerPrompt, buildRefinementPreamble } from './travel-prompts';
+import { TRAVEL_REFINEMENT_AGENT } from './travel-refinement-agent-store';
 import type { TravelRequest } from './travel-request';
 
 export function useTravelPlanner() {
-  const planner = useAgentSnapshot(TRAVEL_PLANNER_AGENT);
-  const refinement = useAgentSnapshot(TRAVEL_REFINEMENT_AGENT);
+  const planner = useTravelPlannerAgentStore();
+  const refinement = useAgentStore(TRAVEL_REFINEMENT_AGENT);
   const sendMessage = useSendMessage();
 
   async function submit(request: TravelRequest) {

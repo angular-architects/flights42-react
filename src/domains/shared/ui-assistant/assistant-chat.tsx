@@ -4,21 +4,26 @@ import {
 } from '@copilotkit/react-core';
 import { useState } from 'react';
 
+import type { AgentStore } from '../util-copilotkit/use-agent-store';
 import styles from './assistant-chat.module.css';
 import { useAssistantStore } from './assistant-store';
 import { ChatPanel } from './chat-panel';
 
-export function AssistantChat() {
-  const { chat, mode } = useAssistantStore();
+interface AssistantChatProps {
+  store: AgentStore;
+  planningStore?: AgentStore;
+  greeting?: string;
+}
+
+export function AssistantChat({
+  store,
+  planningStore,
+  greeting,
+}: AssistantChatProps) {
+  const mode = useAssistantStore((state) => state.mode);
   const [isOpen, setIsOpen] = useState(false);
 
-  if (!chat) {
-    return null;
-  }
-
-  const { agentId, planningAgentId, greeting } = chat;
-  const isPlanning = mode === 'plan' && planningAgentId !== undefined;
-  const activeAgentId = isPlanning ? planningAgentId : agentId;
+  const activeStore = (mode === 'plan' && planningStore) || store;
 
   return (
     <div className={styles.assistant}>
@@ -32,12 +37,14 @@ export function AssistantChat() {
         💬 Assistant
       </button>
 
-      <CopilotChatConfigurationProvider agentId={activeAgentId}>
+      <CopilotChatConfigurationProvider
+        agentId={activeStore.agentId}
+        threadId={activeStore.threadId}>
         <ChatPanel
-          key={activeAgentId}
-          agentId={activeAgentId}
+          key={activeStore.agentId}
+          store={activeStore}
           greeting={greeting}
-          hasModes={planningAgentId !== undefined}
+          hasModes={planningStore !== undefined}
           isOpen={isOpen}
           onClose={() => setIsOpen(false)}
         />

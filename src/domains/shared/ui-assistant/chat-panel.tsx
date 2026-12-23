@@ -1,14 +1,14 @@
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 
 import { resetAgent } from '../util-copilotkit/create-agent';
-import { useAgentSnapshot } from '../util-copilotkit/use-agent-snapshot';
+import type { AgentStore } from '../util-copilotkit/use-agent-store';
 import { useSendMessage } from '../util-copilotkit/use-send-message';
 import styles from './assistant-chat.module.css';
 import { type AgentMode, useAssistantStore } from './assistant-store';
 import { ChatMessages } from './chat-messages';
 
 interface ChatPanelProps {
-  agentId: string;
+  store: AgentStore;
   greeting?: string;
   hasModes: boolean;
   isOpen: boolean;
@@ -16,13 +16,13 @@ interface ChatPanelProps {
 }
 
 export function ChatPanel({
-  agentId,
+  store,
   greeting = 'Hi! How can I help you?',
   hasModes,
   isOpen,
   onClose,
 }: ChatPanelProps) {
-  const { agent, messages, isRunning } = useAgentSnapshot(agentId);
+  const { agentId, agent, messages, isRunning } = store;
   const { mode, setMode } = useAssistantStore();
   const sendMessage = useSendMessage();
   const [draft, setDraft] = useState('');

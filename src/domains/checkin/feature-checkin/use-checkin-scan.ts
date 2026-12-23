@@ -1,20 +1,15 @@
 import { useEffect, useState } from 'react';
 
-import { useAgentTools } from '../../shared/util-copilotkit/agent-tool';
 import { resetAgent } from '../../shared/util-copilotkit/create-agent';
-import { useAgentSnapshot } from '../../shared/util-copilotkit/use-agent-snapshot';
 import { useSendMessage } from '../../shared/util-copilotkit/use-send-message';
 import type { TicketInfo } from '../data/ticket-info';
+import { useCheckinAgentStore } from './checkin-agent-store';
 import { fileToBase64Image } from './file-utils';
-import { createFillCheckinFormTool } from './fill-checkin-form.tool';
-
-const CHECKIN_AGENT = 'checkinAgent';
 
 export type ScanStatus =
   'idle' | 'uploading' | 'analyzing' | 'filled' | 'error';
 
 export function useCheckinScan() {
-  const { agent } = useAgentSnapshot(CHECKIN_AGENT);
   const sendMessage = useSendMessage();
   const [status, setStatus] = useState<ScanStatus>('idle');
   const [ticket, setTicket] = useState<TicketInfo>({});
@@ -24,7 +19,7 @@ export function useCheckinScan() {
     setStatus('filled');
   }
 
-  useAgentTools(CHECKIN_AGENT, [createFillCheckinFormTool(handleExtracted)]);
+  const { agent } = useCheckinAgentStore(handleExtracted);
 
   useEffect(() => () => agent.abortRun(), [agent]);
 

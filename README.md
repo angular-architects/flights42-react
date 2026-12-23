@@ -48,7 +48,7 @@ Before the first test run: `npx playwright install chromium`
 ```
 src/
   main.tsx         loads config.json, then renders <App />
-  app/             router, providers, agents, client tools
+  app/             router, providers, assistant with its agent stores
   shell/           layout, navigation, home, about, dashboard
   domains/
     ticketing/     flights, passengers, reporting, travel planner, AI tools
@@ -79,7 +79,9 @@ only display data, and each `feature-*` folder holds one feature.
 | content projection                 | `children`                                  | `ticketing/ui/flight-card.tsx`                   |
 | directives                         | small components                            | `shared/ui-common/tooltip.tsx`                   |
 | pipes                              | functions                                   | `shared/util-common/date-utils.ts`               |
-| `injectAgentStore`                 | `useAgentSnapshot`                          | `shared/util-copilotkit/use-agent-snapshot.ts`   |
+| `initAgentStore`                   | `useInitAgentStore`                         | `shared/util-copilotkit/use-init-agent-store.ts` |
+| `injectTicketingAgentStore`, ...   | one `use...AgentStore` hook per agent       | `ticketing/ai/ticketing-agent-store.ts`          |
+| `injectAgentStore`                 | `useAgentStore`                             | `shared/util-copilotkit/use-agent-store.ts`      |
 | `HttpTestingController`            | Mock Service Worker                         | `testing/mock-flight-api.ts`                     |
 
 The paths in the last column are relative to `src/domains`, except those that
@@ -89,7 +91,20 @@ start with `app` or `testing`, which are relative to `src`.
 
 - The React Compiler memoizes components, so the code has no `useMemo`,
   `useCallback` or `memo`. An agent of CopilotKit is a mutable object, which the
-  compiler cannot see. Read agents only with `useAgentSnapshot`.
+  compiler cannot see. Read agents only through an agent store hook.
+- Each agent has one `*-agent-store.ts` file with its whole configuration:
+  memory, initial state, tools, components and action cards. Its hook creates
+  the agent on the first call and reuses it later, so a conversation survives a
+  page change.
+- Each tool has a create function. A tool handler runs outside of rendering and
+  cannot call hooks, so the agent store passes in what the tool needs, for
+  example `createFindFlightsTool(navigate)`.
+- Call the hook of an agent in one mounted component only, because it registers
+  the tools. The chat outlives the pages, so `app/assistant.tsx` calls the hooks
+  of its agents. It wraps the layout, so these agents exist before a page
+  renders. Other components read the same agent with `useAgentStore(agentId)`.
+- `CopilotKitProvider` rejects an empty agent list in production, but the hooks
+  add their agents later. `app/app.tsx` therefore passes an unused placeholder.
 - CopilotKit is a pinned release candidate. Upgrade it together with `@ag-ui/*`,
   `@standard_ui/*` and `rxjs`.
 - CopilotKit logs a license notice for `selfManagedAgents`. It concerns

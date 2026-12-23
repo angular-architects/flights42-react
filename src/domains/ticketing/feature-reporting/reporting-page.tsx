@@ -3,30 +3,24 @@ import type { Message } from '@ag-ui/client';
 import { PromptForm } from '../../shared/ui-assistant/prompt-form';
 import { ToolStatus } from '../../shared/ui-assistant/tool-status';
 import { Markdown } from '../../shared/ui-common/markdown';
-import { useAgentTools } from '../../shared/util-copilotkit/agent-tool';
 import { resetAgent } from '../../shared/util-copilotkit/create-agent';
 import {
   collectToolCalls,
   getArgument,
   type ToolCallInfo,
 } from '../../shared/util-copilotkit/tool-calls';
-import { useAgentSnapshot } from '../../shared/util-copilotkit/use-agent-snapshot';
 import { useSendMessage } from '../../shared/util-copilotkit/use-send-message';
 import { CodeDetails } from './code-details';
 import { examplePrompts } from './example-prompts';
 import {
-  renderChartTool,
   type ReportingChart as Chart,
   reportingChartSchema,
 } from './render-chart.tool';
+import { useReportingAgentStore } from './reporting-agent-store';
 import { ReportingChart } from './reporting-chart';
 
-const REPORTING_AGENT = 'reportingAgent';
-const tools = [renderChartTool];
-
 export function ReportingPage() {
-  useAgentTools(REPORTING_AGENT, tools);
-  const { agent, messages, isRunning } = useAgentSnapshot(REPORTING_AGENT);
+  const { agent, messages, isRunning } = useReportingAgentStore();
   const sendMessage = useSendMessage();
 
   const toolCalls = collectToolCalls(messages);
@@ -61,8 +55,7 @@ export function ReportingPage() {
 
 function findChart(toolCalls: ToolCallInfo[]): Chart | undefined {
   const call = toolCalls.findLast(
-    ({ name, status }) =>
-      name === renderChartTool.name && status === 'complete',
+    ({ name, status }) => name === 'renderChart' && status === 'complete',
   );
   return reportingChartSchema.safeParse(call?.args).data;
 }

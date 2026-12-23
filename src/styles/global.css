@@ -585,3 +585,23 @@ legend {
 .small {
   font-size: var(--font-size-sm);
 }
+
+.cpk-generative-ui-chat-card {
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.a2ui-surface {
+  --a2ui-color-accent: var(--color-primary);
+  --a2ui-color-focus: var(--color-primary);
+}
+
+.a2ui-surface [data-a2ui-row] > [style*='flex-grow'] {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.a2ui-surface .a2ui-std-list {
+  padding: 0 !important;
+}

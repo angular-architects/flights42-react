@@ -2,16 +2,12 @@ import { create } from 'zustand';
 
 export type AgentMode = 'plan' | 'execution';
 
-export interface ChatConfig {
-  agentId: string;
-  planningAgentId?: string;
-  greeting?: string;
-}
+export type ChatName = 'ticketing' | 'travelRefinement';
 
 interface AssistantState {
-  chat: ChatConfig | null;
+  chat: ChatName | null;
   mode: AgentMode;
-  showChat: (chat: ChatConfig) => void;
+  showChat: (chat: ChatName) => void;
   setMode: (mode: AgentMode) => void;
 }
 

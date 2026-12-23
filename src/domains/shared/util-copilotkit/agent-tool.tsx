@@ -1,7 +1,4 @@
-import {
-  type ReactFrontendTool,
-  useFrontendTools,
-} from '@copilotkit/react-core';
+import type { ReactFrontendTool } from '@copilotkit/react-core';
 import type { ComponentType } from 'react';
 import type { z } from 'zod';
 
@@ -49,9 +46,4 @@ export function createWidget<Schema extends z.ZodObject>({
     description: description + TERMINAL_TOOL_HINT,
     render: ({ args }) => <Component {...(args as z.infer<Schema>)} />,
   };
-}
-
-export function useAgentTools(agentId: string, tools: AgentTool[]): void {
-  const agentTools = tools.map((tool) => ({ ...tool, agentId }));
-  useFrontendTools(agentTools, [agentTools]);
 }

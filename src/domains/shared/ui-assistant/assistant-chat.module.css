@@ -227,6 +227,12 @@
   width: 95%;
 }
 
+.bubble [data-a2ui-card] {
+  background: var(--color-white) !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 12px !important;
+}
+
 .interrupt-actions {
   display: flex;
   flex-direction: column;

@@ -1,11 +1,12 @@
 import { useFlightStore } from '../../data/flight-store';
-import { getCurrentBasketTool } from './get-current-basket.tool';
-import { toggleFlightSelectionTool } from './toggle-flight-selection.tool';
+import { createGetCurrentBasketTool } from './get-current-basket.tool';
+import { createToggleFlightSelectionTool } from './toggle-flight-selection.tool';
 
 type Handler = (args: object) => Promise<unknown>;
 
-const toggleFlightSelection = toggleFlightSelectionTool.handler as Handler;
-const getCurrentBasket = getCurrentBasketTool.handler as Handler;
+const toggleFlightSelection = createToggleFlightSelectionTool()
+  .handler as Handler;
+const getCurrentBasket = createGetCurrentBasketTool().handler as Handler;
 
 describe('toggleFlightSelection', () => {
   it('selects a flight and reports the new state', async () => {
