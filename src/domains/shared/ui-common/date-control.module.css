@@ -1,0 +1,12 @@
+.date-control {
+  display: flex;
+  gap: 5px;
+}
+
+.date-field.date-field {
+  width: 100px;
+}
+
+.time-field.time-field {
+  width: 60px;
+}

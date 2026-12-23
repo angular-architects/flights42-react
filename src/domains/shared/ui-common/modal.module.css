@@ -1,0 +1,10 @@
+.dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 20px 24px;
+  width: 400px;
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}

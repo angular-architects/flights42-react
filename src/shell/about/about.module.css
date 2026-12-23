@@ -1,0 +1,9 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about h1 {
+  margin-bottom: 0;
+}

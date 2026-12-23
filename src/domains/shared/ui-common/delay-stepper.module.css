@@ -1,0 +1,5 @@
+.delay {
+  border: 1px solid black;
+  margin-bottom: var(--spacing-x2);
+  padding: 10px;
+}

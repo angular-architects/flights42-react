@@ -1,0 +1,8 @@
+.caption {
+  color: var(--color-label);
+  font-size: var(--font-size-tiny);
+}
+
+.button {
+  align-self: flex-start;
+}

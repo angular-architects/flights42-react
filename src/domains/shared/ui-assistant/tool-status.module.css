@@ -1,0 +1,42 @@
+.tool-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.85);
+}
+
+.text {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.tool-status :global(.ai-wait-indicator) {
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.tool-status :global(.ai-wait-indicator) span {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+.toggle {
+  background: transparent;
+  border: none;
+  color: var(--color-primary, #1d4ed8);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-primary, #1d4ed8);
+  outline-offset: 2px;
+}

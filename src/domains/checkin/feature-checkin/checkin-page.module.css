@@ -1,0 +1,120 @@
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.form fieldset {
+  border: none;
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.name-fields {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.checkin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 0;
+  border: 1px dashed #b5b5b5;
+  border-radius: 8px;
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+.upload-label {
+  font-weight: 600;
+}
+
+.upload-filename {
+  color: #555;
+}
+
+.upload-status {
+  margin: 0;
+  color: #555;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-status :global(.ai-wait-indicator) {
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.upload-status :global(.ai-wait-indicator) span {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+.preview {
+  flex-basis: 100%;
+  margin-top: 8px;
+}
+
+.preview-image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 32px;
+  border: 1px solid #d6d6d6;
+  background: #fff;
+}
+
+.contact-fields-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.email-hint {
+  color: var(--color-label);
+  font-size: var(--font-size-tiny);
+  margin-top: 10px;
+}
+
+.conditions {
+  align-items: center;
+  color: var(--color-black);
+  display: flex;
+  font-size: var(--font-size-sm);
+  gap: 8px;
+  text-transform: none;
+}
+
+.passport-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 960px) {
+  .passport-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+
+@media (min-width: 820px) {
+  .contact-fields-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}

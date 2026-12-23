@@ -1,0 +1,71 @@
+.prevent-caching-slot {
+  margin-left: auto;
+}
+
+.prevent-caching {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.75);
+  cursor: pointer;
+  user-select: none;
+}
+
+.prevent-caching input[type='checkbox'] {
+  cursor: pointer;
+}
+
+.prevent-caching[data-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.prevent-caching[data-disabled='true'] input[type='checkbox'] {
+  pointer-events: none;
+}
+
+.output {
+  width: 100%;
+}
+
+.output :global(.a2ui-surface) > div {
+  display: grid !important;
+  gap: 1.25rem !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch !important;
+}
+
+.output :global(.a2ui-surface) > div > div {
+  background: var(--color-white) !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+  height: 100%;
+  padding: 1.25rem !important;
+}
+
+.output h2 {
+  font-size: 1.45rem;
+}
+
+.output h3 {
+  font-size: 1.05rem;
+}
+
+.output img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .output :global(.a2ui-surface) > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .output :global(.a2ui-surface) > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

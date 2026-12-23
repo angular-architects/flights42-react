@@ -1,0 +1,20 @@
+.media {
+  aspect-ratio: 5 / 3;
+  background: #e5e7eb;
+}
+
+.media img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.stars {
+  color: #d1d5db;
+  letter-spacing: 2px;
+}
+
+.filled {
+  color: #f5b301;
+}
